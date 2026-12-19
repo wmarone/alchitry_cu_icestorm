@@ -69,3 +69,25 @@ set_io dsw2[4] F4 # -> IOL_9_P -> AB36 -> DIP20
 set_io dsw2[5] F3 # -> IOL_9_N -> AB37 -> DIP19
 set_io dsw2[6] H4 # -> IOL_10_P -> AB39 -> DIP18
 set_io dsw2[7] G4 # -> IOL_10_N -> AB40 -> DIP17
+
+set_io btn[0] G11 # -> IOR_136 -> BB28 -> S1 (top)
+set_io btn[1] H11 # -> IOR_128 -> BB27 -> S2 (center)
+set_io btn[2] H12 # -> IOR_120 -> BB23 -> S3 (bottom)
+set_io btn[3] J12 # -> IOR_118 -> BB24 -> S4 (left)
+set_io btn[4] P2  # -> IOB_56  -> CB49 -> S5 (right)
+
+set_io en[0] H3 # IOL_14_N -> AB43 -> AN1
+set_io en[1] H1 # IOL_14_P -> AB42 -> AN2
+set_io en[2] G1 # IOL_13_N -> AB8  -> AN3
+set_io en[3] G3 # IOL_13_P -> AB9  -> AN4
+
+set_io rdp P1 # IOL_25_N -> AB49 -> RDP
+
+set_io sseg[0] J1 # IOL_12_N -> AB5  -> RA
+set_io sseg[1] J3 # IOL_12_P -> AB6  -> RB
+set_io sseg[2] N1 # IOL_25_P -> AB48 -> RC
+set_io sseg[3] K4 # IOL_18_N -> AB46 -> RD
+set_io sseg[4] K3 # IOL_18_P -> AB45 -> RE
+set_io sseg[5] L1 # IOL_23_P -> AB3 -> RF
+set_io sseg[6] M1 # IOL_23_N -> AB2 -> RG
+
