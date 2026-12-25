@@ -76,10 +76,10 @@ set_io btn[2] H12 # -> IOR_120 -> BB23 -> S3 (bottom)
 set_io btn[3] J12 # -> IOR_118 -> BB24 -> S4 (left)
 set_io btn[4] P2  # -> IOB_56  -> CB49 -> S5 (right)
 
-set_io en[0] H3 # IOL_14_N -> AB43 -> AN1
-set_io en[1] H1 # IOL_14_P -> AB42 -> AN2
-set_io en[2] G1 # IOL_13_N -> AB8  -> AN3
-set_io en[3] G3 # IOL_13_P -> AB9  -> AN4
+set_io en_n[0] H3 # IOL_14_N -> AB43 -> AN1
+set_io en_n[1] H1 # IOL_14_P -> AB42 -> AN2
+set_io en_n[2] G1 # IOL_13_N -> AB8  -> AN3
+set_io en_n[3] G3 # IOL_13_P -> AB9  -> AN4
 
 set_io rdp P1 # IOL_25_N -> AB49 -> RDP
 

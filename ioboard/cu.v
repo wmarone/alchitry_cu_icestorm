@@ -9,35 +9,62 @@ module top(
     output [7:0] lb0,       // LED bank 0
     output [7:0] lb1,       // LED bank 1
     output [7:0] lb2,       // LED bank 2
-    output [3:0] en,      // Seven segment enable
+    output [3:0] en_n,      // Seven segment enable (active low)
     output rdp,
     output [6:0] sseg,
     );
 
+// HX8K clock 
+    localparam CLK_BASE = 100000000; // 10ns/clock
+
 // Count up on the LEDs
-    ledcounter l1(.clk(clk), .rst_n(rst_n), .led(led));
-    ledcounter l2(.clk(clk), .rst_n(rst_n), .led(lb0));
-    ledcounter l3(.clk(clk), .rst_n(rst_n), .led(lb1));
-    ledcounter l4(.clk(clk), .rst_n(rst_n), .led(lb2));
+    ledcounter l1(.clk(clk),
+                  .rst_n(rst_n),
+                  .led(led));
 
-// One-second period on the decimal point
-    localparam CLK_BASE = 100000000;
-    localparam SEC_BASE = 4;
-    wire tick;
-    tick_base sec(.clk_base(CLK_BASE), .div_base(SEC_BASE), .clk_in(clk), .rst_in(rst_n), .clk_out(tick));
+    ledcounter l2(.clk(clk),
+                  .rst_n(rst_n),
+                  .led(lb0));
 
-    always @(posedge tick)
+    ledcounter l3(.clk(clk),
+                  .rst_n(rst_n),
+                  .led(lb1));
+
+    ledcounter l4(.clk(clk),
+                  .rst_n(rst_n),
+                  .led(lb2));
+
+// One-second timer
+    localparam SEC_BASE = 1; // Reduce clock by itself == 1 second cycle
+    wire tick_s;
+    tick_base sec(.clk_base(CLK_BASE), .div_base(SEC_BASE), .clk_in(clk), .rst_in(rst_n), .clk_out(tick_s));
+
+// Tenth-sec timer
+    localparam TENTH_BASE = 50;
+    wire tick_tenths;
+    tick_base tenths(.clk_base(CLK_BASE), .div_base(TENTH_BASE), .clk_in(clk), .rst_in(rst_n), .clk_out(tick_tenths));
+
+// One millisecond timer
+    localparam MSEC_BASE = 1000; // Reduce clock by 1000 == 1 msec cycle
+    wire tick_ms;
+    tick_base msec(.clk_base(CLK_BASE), .div_base(MSEC_BASE), .clk_in(clk), .rst_in(rst_n), .clk_out(tick_ms));
+
+// Toggle the decimal points on all 7-segment displays
+    always @(posedge tick_s)
     begin
         rdp = ~rdp;
     end
 
-// 7-segment toggles
-    reg [3:0] en_bits = 4'b0111;
-    reg [6:0] seg_bits;
+    reg [15:0] valu;
 
-    assign en = en_bits;
-    assign sseg = seg_bits;
+    always @(posedge tick_tenths)
+        valu = valu + 1;
 
-    sevenseg lsb(.clk(tick), .rst_n(rst_n), .en(en), .sseg(sseg));
+// Seven-segment displays
+    seven_segment seg(.clk(tick_ms),
+                      .rst_n(rst_n),
+                      .value(valu),
+                      .en_n(en_n),
+                      .seg(sseg));
     
 endmodule
