@@ -39,10 +39,10 @@ module top(
     wire tick_s;
     tick_base sec(.clk_base(CLK_BASE), .div_base(SEC_BASE), .clk_in(clk), .rst_in(rst_n), .clk_out(tick_s));
 
-// Tenth-sec timer
+// Hundredth-second timer
     localparam HUNDREDTH_BASE = 100;
-    wire tick_tenths;
-    tick_base tenths(.clk_base(CLK_BASE), .div_base(HUNDREDTH_BASE), .clk_in(clk), .rst_in(rst_n), .clk_out(tick_tenths));
+    wire tick_hundredths;
+    tick_base hundredths(.clk_base(CLK_BASE), .div_base(HUNDREDTH_BASE), .clk_in(clk), .rst_in(rst_n), .clk_out(tick_hundredths));
 
 // One millisecond timer
     localparam MSEC_BASE = 1000; // Reduce clock by 1000 == 1 msec cycle
@@ -57,18 +57,27 @@ module top(
         rdp_v = ~rdp_v;
     end
 
+// Drive the 7-segment displays
+// * Counts up to 0xFFFF then wraps.
+// * Ticks the update at 1/100th of a second
+// * Visual update clock is 1kHz
     reg [15:0] valu;
+    always @(posedge tick_hundredths)
+    begin
+        if (!rst_n)
+            valu = 0;
 
-    always @(posedge tick_tenths)
         valu = valu + 1;
+    end
 
-// Seven-segment displays
     reg [6:0] seg_out;
+
     assign sseg = seg_out;
+
     seven_segment seg(.clk(tick_ms),
                       .rst_n(rst_n),
                       .value(valu),
                       .en_n(en_n),
                       .seg(seg_out));
-    
+
 endmodule
