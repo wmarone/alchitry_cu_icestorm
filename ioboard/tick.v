@@ -1,11 +1,11 @@
 module tick_base (
-    input wire [32:0] clk_base,
-    input wire [32:0] div_base,
+    input wire [31:0] clk_base,
+    input wire [31:0] div_base,
 	input wire clk_in,
     input wire rst_in,
 	output wire clk_out
 );
-	reg [32:0] delay;
+	reg [31:0] delay;
     reg hold;
 
 	assign clk_out = hold;

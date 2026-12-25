@@ -1,5 +1,5 @@
 module nib_to_seg(input [3:0] in,
-                  output [7:0] out);
+                  output reg [6:0] out);
 // 1111110 - top
 // 1111101 - top right
 // 1111011 - bottom right
@@ -51,7 +51,7 @@ module seven_segment(
     input rst_n,
     input [15:0] value,
     output [3:0] en_n,
-    output [7:0] seg,
+    output reg [6:0] seg,
 );
     reg [3:0] nib0 = value[3:0];
     reg [3:0] nib1 = value[7:4];
@@ -67,10 +67,6 @@ module seven_segment(
             select = 4'b0001;
 
         case (select)
-            4'b0000:
-                begin
-                    select = 4'b0001;
-                end
             4'b0001:
                 begin
                      selectval = nib2;

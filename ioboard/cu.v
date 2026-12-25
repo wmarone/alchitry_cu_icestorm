@@ -40,9 +40,9 @@ module top(
     tick_base sec(.clk_base(CLK_BASE), .div_base(SEC_BASE), .clk_in(clk), .rst_in(rst_n), .clk_out(tick_s));
 
 // Tenth-sec timer
-    localparam TENTH_BASE = 50;
+    localparam HUNDREDTH_BASE = 100;
     wire tick_tenths;
-    tick_base tenths(.clk_base(CLK_BASE), .div_base(TENTH_BASE), .clk_in(clk), .rst_in(rst_n), .clk_out(tick_tenths));
+    tick_base tenths(.clk_base(CLK_BASE), .div_base(HUNDREDTH_BASE), .clk_in(clk), .rst_in(rst_n), .clk_out(tick_tenths));
 
 // One millisecond timer
     localparam MSEC_BASE = 1000; // Reduce clock by 1000 == 1 msec cycle
@@ -50,9 +50,11 @@ module top(
     tick_base msec(.clk_base(CLK_BASE), .div_base(MSEC_BASE), .clk_in(clk), .rst_in(rst_n), .clk_out(tick_ms));
 
 // Toggle the decimal points on all 7-segment displays
+    reg rdp_v = 1;
+    assign rdp = rdp_v;
     always @(posedge tick_s)
     begin
-        rdp = ~rdp;
+        rdp_v = ~rdp_v;
     end
 
     reg [15:0] valu;
@@ -61,10 +63,12 @@ module top(
         valu = valu + 1;
 
 // Seven-segment displays
+    reg [6:0] seg_out;
+    assign sseg = seg_out;
     seven_segment seg(.clk(tick_ms),
                       .rst_n(rst_n),
                       .value(valu),
                       .en_n(en_n),
-                      .seg(sseg));
+                      .seg(seg_out));
     
 endmodule
